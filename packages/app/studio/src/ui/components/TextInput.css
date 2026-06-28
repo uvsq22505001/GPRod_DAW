@@ -1,0 +1,50 @@
+component {
+  display: flex;
+  flex-direction: row;
+  column-gap: 2px;
+  min-height: 2em;
+  font-size: 10px;
+  align-items: center;
+  border-radius: 0.5em;
+  width: min-content;
+  cursor: default;
+  .disabled &, &.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+    > div[contenteditable] {
+      color: var(--color-dark);
+    }
+  }
+  &.negative > div[contenteditable] {
+    color: var(--color-red);
+  }
+  &.invalid:not(:focus-within) > div[contenteditable] {
+    color: transparent;
+    position: relative;
+  }
+  &.invalid:not(:focus-within) > div[contenteditable]::after {
+    content: "-";
+    color: var(--color-dark);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  > div[contenteditable] {
+    appearance: none;
+    border: none;
+    outline: none;
+    color: var(--color-blue);
+    background-color: rgba(0, 0, 0, 0.12);
+    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    text-align: var(--input-align, right);
+    padding: 0.125em 0.25em;
+    border-radius: 1px;
+    height: min-content;
+    white-space: nowrap;
+  }
+  > div[contenteditable]:focus {
+    color: var(--color-gray);
+  }
+  --input-align: left;
+  width: 100%;
+}

@@ -1,0 +1,8 @@
+component {
+  display: grid;
+  grid-template: repeat(3, 3.5em) / repeat(2, 3.5em);
+  row-gap: 0.25em;
+  padding: 0.5em 0.25em;
+  height: 192px;
+  width: min-content;
+}

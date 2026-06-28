@@ -1,0 +1,29 @@
+/* Design tokens. Color names + values mirror Colors.ts / initializeColors so
+   the runtime-injected --color-* vars keep working and Tailwind generates the
+   matching bg-/text-/fill-/border- utilities (e.g. bg-panel-background-dark). */
+@theme {
+    --color-white: hsl(0, 0%, 100%);
+    --color-blue: hsl(189, 100%, 65%);
+    --color-green: hsl(150, 77%, 69%);
+    --color-yellow: hsl(60, 100%, 84%);
+    --color-cream: hsl(65, 20%, 83%);
+    --color-orange: hsl(31, 100%, 73%);
+    --color-red: hsl(354, 100%, 65%);
+    --color-purple: hsl(314, 100%, 78%);
+    --color-bright: hsl(197, 5%, 95%);
+    --color-gray: hsl(197, 31%, 88%);
+    --color-dark: hsl(197, 15%, 70%);
+    --color-shadow: hsl(197, 10%, 55%);
+    --color-black: hsl(197, 10%, 20%);
+    --color-background: hsl(197, 8%, 7%);
+    --color-panel-background: hsl(197, 14%, 9%);
+    --color-panel-background-bright: hsl(197, 13%, 15%);
+    --color-panel-background-dark: hsl(197, 14%, 7%);
+    --font-sans: Rubik, sans-serif;
+    /* G-Production brand (orange #ff7a00). Used by the landing page and brand surfaces. */
+    --color-brand: hsl(29, 100%, 50%);
+    --color-brand-bright: hsl(33, 100%, 62%);
+    --color-brand-dim: hsl(28, 95%, 45%);
+    --color-brand-deep: hsl(24, 80%, 12%);
+    --color-brand-select: hsl(28, 90%, 42%);
+}

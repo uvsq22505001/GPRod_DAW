@@ -1,0 +1,17 @@
+component {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  padding-top: 4px;
+  padding-right: 4px;
+  row-gap: 6px;
+  font-size: 10px;
+  color: var(--color-shadow);
+  background-color: var(--color-panel-background);
+}
+component > header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 0.25em;
+}

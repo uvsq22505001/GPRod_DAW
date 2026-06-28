@@ -1,0 +1,13 @@
+component {
+      rect {
+            will-change: fill;
+
+            &.black {
+                  fill: var(--color-black);
+
+        }
+            &.white {
+                  fill: var(--color-gray);
+        }
+    }
+}

@@ -1,0 +1,36 @@
+component {
+  height: 256px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5em;
+  font-size: 11px;
+}
+component h3 {
+  padding-left: 0.25em;
+  font-size: 14px;
+  border-radius: 0.25em;
+  width: fit-content;
+  white-space: nowrap;
+}
+component label {
+  padding: 0;
+  cursor: pointer;
+}
+component {
+  position: relative;
+}
+component div.projects {
+  flex: 1;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 3px;
+  overflow: hidden auto;
+  padding-right: 8px;
+  mask-image: linear-gradient(to bottom, black calc(100% - 8px), transparent);
+}
+component div.projects > hr {
+  border: none;
+  outline: none;
+  min-height: 3px;
+}

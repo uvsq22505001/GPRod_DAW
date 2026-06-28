@@ -1,0 +1,13 @@
+component {
+  height: 8em;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  > div.void {
+    grid-column: span var(--clips-count);
+    background-image: linear-gradient(45deg, var(--color-panel-background-dark) 25%, var(--color-panel-background) 25%, var(--color-panel-background) 50%, var(--color-panel-background-dark) 50%, var(--color-panel-background-dark) 75%, var(--color-panel-background) 75%, var(--color-panel-background) 100%);
+    background-size: 5.66px 5.66px;
+    background-color: var(--color-panel-background-dark);
+    background-attachment: fixed;
+  }
+}

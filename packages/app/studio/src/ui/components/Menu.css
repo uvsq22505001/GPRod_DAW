@@ -1,0 +1,207 @@
+component {
+  font-size: 0.75rem;
+  font-weight: inherit;
+  font-family: inherit;
+  display: flex;
+  padding: 0.5em 0;
+  outline: none;
+  border: none;
+  border-radius: 0.5em;
+  color: var(--color-bright);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 2em 1.5em 0 rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+  background-color: color-mix(in srgb, var(--color-panel-background-dark), transparent 5%);
+  position: fixed;
+  pointer-events: all;
+  flex-direction: column;
+  border-collapse: collapse;
+  color: var(--color-bright);
+  min-width: 12em;
+}
+component:after {
+  content: "";
+  top: -4px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  position: absolute;
+  background-color: transparent;
+  z-index: -1;
+}
+component:focus > div.container > div.item.selected > div.default {
+  color: white;
+  background-color: var(--color-brand-select);
+}
+component.overflowing {
+  max-height: calc(100vh - 1em);
+}
+component.overflowing > div.scroll {
+  display: flex;
+}
+component > div.container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: all;
+}
+component > div.container > div.item {
+  flex: 1 0 2.25em;
+  display: flex;
+  pointer-events: inherit;
+}
+component > div.container > div.item.selected > div.default {
+  color: white;
+  background-color: color-mix(in srgb, var(--color-brand-select), transparent 50%);
+}
+component > div.container > div.item:hover > div.default {
+  color: white;
+  background-color: var(--color-brand-select);
+}
+component > div.container > div.item:hover > div.default > div.shortcut {
+  opacity: inherit;
+}
+component > div.container > div.item.has-children > div.default > svg.children-icon {
+  display: flex;
+}
+component > div.container > div.item:not(.selectable) {
+  color: var(--color-dark);
+  pointer-events: none;
+}
+component > div.container > div.item > div.header {
+  width: 100%;
+  display: flex;
+  column-gap: 0.25em;
+  align-items: center;
+  padding: 0.5em 0.125em;
+  margin: 0.25em 0;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--color) 75%, transparent);
+  background-color: color-mix(in srgb, var(--color) 5%, transparent);
+  --color: var(--color-blue);
+}
+component > div.container > div.item > div.header > div.icon-space {
+  display: none;
+}
+component > div.container > div.item > div.input-value {
+  width: 100%;
+  display: flex;
+  column-gap: 0.25em;
+  align-items: center;
+  padding: 0.5em 0.125em;
+  margin: 0.25em 0;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--color) 75%, transparent);
+  background-color: color-mix(in srgb, var(--color) 5%, transparent);
+  --color: var(--color-blue);
+}
+component > div.container > div.item > div.input-value > input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  margin: 0 0.5em;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+component > div.container > div.item > div.input-value > input[type=range]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: color-mix(in srgb, var(--color) 10%, transparent);
+  border: none;
+}
+component > div.container > div.item > div.input-value > input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  background: var(--color);
+  border-radius: 50%;
+  border: none;
+}
+component > div.container > div.item > div.input-value > input[type=range]::-moz-range-track {
+  height: 4px;
+  background: color-mix(in srgb, var(--color) 10%, transparent);
+  border: none;
+}
+component > div.container > div.item > div.input-value > input[type=range]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--color);
+  border-radius: 50%;
+  border: none;
+}
+component > div.container > div.item > div.input-value > div.value {
+  min-width: 2em;
+  text-align: right;
+}
+component > div.container > div.item > div.input-value > div.unit {
+  min-width: 2em;
+  text-align: left;
+}
+component > div.container > div.item > div.default {
+  width: 100%;
+  display: flex;
+  column-gap: 0.25em;
+  align-items: center;
+  border-radius: 0.25em;
+  margin: 0 0.5em;
+  padding: 0 0.5em 0 0.25em;
+  white-space: nowrap;
+}
+component > div.container > div.item > div.default.checked > svg.check-icon {
+  visibility: visible;
+}
+component > div.container > div.item > div.default > svg.check-icon, component > div.container > div.item > div.default svg.children-icon {
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  width: 1em;
+  height: 1em;
+}
+component > div.container > div.item > div.default > svg.check-icon {
+  visibility: hidden;
+}
+component > div.container > div.item > div.default > svg.children-icon {
+  display: none;
+}
+component > div.container > div.item > div.default > div.label {
+  pointer-events: none;
+  flex: 1;
+  margin: 0 3em 0 0.25em;
+}
+component > div.container > div.item > div.default > div.shortcut {
+  display: flex;
+  opacity: 0.3;
+  pointer-events: none;
+  margin: 0;
+  column-gap: 1px;
+  align-items: center;
+  justify-content: flex-end;
+}
+component > div.container > div.item > div.default > div.shortcut > span {
+  text-align: center;
+}
+component > div.container > hr {
+  margin: 0.375em 0.75em;
+  width: calc(100% - 1.5em);
+  height: 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+component > div.scroll {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 1.5em;
+  width: 100%;
+  color: var(--color-gray);
+}
+component > div.scroll:hover {
+  color: var(--color-bright);
+}

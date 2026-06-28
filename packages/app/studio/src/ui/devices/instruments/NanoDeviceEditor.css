@@ -1,0 +1,45 @@
+component {
+  display: grid;
+  grid-template: repeat(3, 3.5em) / repeat(var(--control-columns, 1), 3.5em);
+  row-gap: 0.25em;
+  padding: 0.5em 0.25em;
+  height: 192px;
+  width: min-content;
+  --control-columns: 1;
+  > div.sample-drop {
+    border-radius: 50%;
+    color: var(--color-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    outline: 1px dashed rgba(255, 255, 255, 0.1);
+    margin: 0.375em;
+    position: relative;
+    cursor: pointer;
+    pointer-events: all;
+    > svg {
+      width: 2em;
+      height: 2em;
+      pointer-events: none;
+    }
+    &[sample] {
+      color: var(--color-blue);
+      &:after {
+        content: attr(sample);
+        font-size: 0.5em;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        position: absolute;
+        bottom: -1.5em;
+        width: 100%;
+        text-align: center;
+      }
+    }
+    &.accept {
+      color: var(--color-black);
+      background-color: var(--color-blue);
+    }
+  }
+}

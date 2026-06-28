@@ -1,0 +1,33 @@
+component {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  row-gap: 1px;
+  position: relative;
+  pointer-events: none;
+  &:empty {
+    display: none;
+  }
+  --color: var(--color-green);
+  &.aux {
+    --color: var(--color-purple);
+  }
+  &.bus {
+    --color: var(--color-orange);
+  }
+  &.output {
+    --color: var(--color-blue);
+  }
+  &.editing:before {
+    border-left: 0.125em var(--color) solid;
+  }
+  &:before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    grid-column: 1 / 2;
+    position: absolute;
+    border-left: 0.125em var(--color-black) solid;
+    background-color: var(--color-panel-background);
+  }
+}

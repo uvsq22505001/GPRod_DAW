@@ -1,0 +1,91 @@
+component {
+  padding: 4px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  color: var(--color-dark);
+  outline: none;
+  border-radius: 1px;
+  outline-offset: 1px;
+  transition: outline-color 250ms linear;
+  background-color: rgba(255, 255, 255, 0.01);
+  position: relative;
+}
+component::before, component::after {
+  content: "";
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06));
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+component::before {
+  background-size: 1px 3px, 2px 1px, 1px 2px, 3px 1px;
+  background-position: 0 0, 1px 0, 100% calc(100% - 1px), 100% 100%;
+}
+component::after {
+  background-size: 1px 2px, 3px 1px, 1px 2px, 3px 1px;
+  background-position: 100% 1px, 100% 0, 0 calc(100% - 1px), 0 100%;
+}
+component.accept, component.swap {
+  outline: solid var(--color-green) 1px;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+component.dragging {
+  opacity: 0.75;
+}
+component > header {
+  display: flex;
+  column-gap: 0.25em;
+  line-height: 0.5em;
+  overflow: hidden;
+  cursor: pointer;
+}
+component > header > svg.icon-play {
+  margin-left: -0.125em;
+  font-size: 0.5em;
+}
+component > header > div.label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.5em;
+}
+component > div.waveform {
+  position: relative;
+}
+component > div.waveform > canvas {
+  top: 1px;
+  width: 100%;
+  height: calc(100% - 2px);
+  position: absolute;
+}
+component > footer {
+  display: flex;
+  align-items: center;
+  column-gap: 0.125em;
+}
+component > footer > svg.edit {
+  flex: 0 0 auto;
+  color: var(--color-shadow);
+  font-size: 12px;
+  cursor: pointer;
+}
+component > footer > svg.edit.has-effects {
+  color: var(--color-blue);
+}
+component > footer > div.note-label {
+  color: var(--color-shadow);
+  font-size: 0.5em;
+}
+component > footer > div.checkboxes {
+  font-size: 0.4375em;
+  display: flex;
+  column-gap: 0.25em;
+}
+component > footer > div.checkboxes .exclude {
+  margin-left: 0.25em;
+}

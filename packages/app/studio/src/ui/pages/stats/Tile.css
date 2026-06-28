@@ -1,0 +1,54 @@
+component {
+  font-size: 1rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5em 1em;
+  min-width: 0;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--stripes-inset, 0.33em);
+    pointer-events: none;
+    background-image: repeating-linear-gradient(45deg, transparent 0, transparent var(--stripes-line, 4px), var(--stripes-color, rgba(255, 255, 255, 0.01)) var(--stripes-line, 4px), var(--stripes-color, rgba(255, 255, 255, 0.01)) var(--stripes-period, 8px));
+  }
+  .tile-frame {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--hud-opacity, 0.6);
+    background-image: linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright)));
+    background-repeat: no-repeat;
+    background-size: var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px), var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px), var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px), var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px);
+    background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  }
+  .tile-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-width: 0;
+    .tile-label {
+      color: var(--color-shadow);
+      font-size: 0.625em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-value {
+      color: var(--color-cream);
+      font-size: 1.125em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+  }
+}

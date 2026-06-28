@@ -1,0 +1,10 @@
+component {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 32px 1fr;
+  row-gap: 1px;
+  overflow: hidden;
+  > * {
+    background-color: var(--color-panel-background);
+  }
+}

@@ -1,0 +1,76 @@
+component {
+  flex: 1 1 0;
+  padding: 0 0.25em;
+  display: grid;
+  grid-template-columns: 1fr auto auto minmax(4px, auto);
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  column-gap: 4px;
+  overflow: hidden;
+  position: relative;
+  outline: none;
+}
+component.background {
+  background-color: var(--color-panel-background);
+}
+component > div.filter {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  column-gap: 4px;
+  margin-left: 4px;
+  margin-bottom: 8px;
+  grid-column: 1/-1;
+}
+component > div.content {
+  font-size: 11px;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  align-content: start;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black calc(100% - 8px), transparent);
+}
+component > div.footer {
+  justify-content: end;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  height: 22px;
+  column-gap: 0.5em;
+  grid-column: 1/-1;
+  padding: 0.5em 0;
+  color: var(--color-shadow);
+}
+component > div.footer > input[type=range] {
+  width: -moz-available;
+  width: -webkit-fill-available;
+}
+component header {
+  font-size: 11px;
+  padding-left: 6px;
+}
+component header, component div.scrollable {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+}
+component header > span {
+  color: var(--color-blue);
+}
+component header > span.right {
+  text-align: right;
+}
+component div.scrollable {
+  padding-top: 4px;
+  padding-bottom: 6px;
+  overflow: hidden scroll;
+  row-gap: 3px;
+}
+component div.error {
+  padding-top: 4px;
+  padding-left: 6px;
+  cursor: pointer;
+  color: var(--color-orange);
+}

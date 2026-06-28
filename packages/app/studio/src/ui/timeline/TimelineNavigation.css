@@ -1,0 +1,11 @@
+component {
+  height: 2rem;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-column: -2 / -1;
+  background-color: var(--color-panel-background);
+  &:not(.clips-visible *) {
+    margin-left: 1px;
+  }
+}

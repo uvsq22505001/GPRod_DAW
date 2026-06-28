@@ -1,0 +1,462 @@
+/* Ported from the former colors.sass / mixins.sass @mixins.
+   Each @include mixins.foo / @include colors.foo becomes @apply foo (or a
+   class in JSX). Parameterized mixins are driven by CSS vars:
+     ControlLayout(n) -> control-layout + --control-columns: n
+     Input(left)      -> input-control + --input-align: left
+     floating(false)  -> floating-opaque                                     */
+
+/* --- panel backgrounds (colors.sass) --- */
+@utility panel-background {
+    background-color: var(--color-panel-background);
+}
+
+@utility panel-background-bright {
+    background-color: var(--color-panel-background-bright) !important;
+}
+
+@utility panel-background-dark {
+    background-color: var(--color-panel-background-dark) !important;
+}
+
+@utility panel-background-stripes-dark {
+    background-image: linear-gradient(45deg, var(--color-panel-background-dark) 25%, var(--color-panel-background) 25%, var(--color-panel-background) 50%, var(--color-panel-background-dark) 50%, var(--color-panel-background-dark) 75%, var(--color-panel-background) 75%, var(--color-panel-background) 100%);
+    background-size: 5.66px 5.66px;
+    background-color: var(--color-panel-background-dark);
+    background-attachment: fixed;
+}
+
+@utility panel-background-stripes-bright {
+    background-image: linear-gradient(45deg, var(--color-panel-background-bright) 25%, var(--color-panel-background) 25%, var(--color-panel-background) 50%, var(--color-panel-background-bright) 50%, var(--color-panel-background-bright) 75%, var(--color-panel-background) 75%, var(--color-panel-background) 100%);
+    background-size: 5.66px 5.66px;
+    background-color: var(--color-panel-background-bright);
+    background-attachment: fixed;
+}
+
+/* --- decorative frames (colors.sass). Used as ::before/::after content.
+   Defaults match the SASS mixin defaults; override via the listed vars. --- */
+@utility diagonal-stripes {
+    content: "";
+    position: absolute;
+    inset: var(--stripes-inset, 0.33em);
+    pointer-events: none;
+    background-image: repeating-linear-gradient(45deg, transparent 0, transparent var(--stripes-line, 4px), var(--stripes-color, rgba(255, 255, 255, 0.01)) var(--stripes-line, 4px), var(--stripes-color, rgba(255, 255, 255, 0.01)) var(--stripes-period, 8px));
+}
+
+@utility hud-frame {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--hud-opacity, 0.6);
+    background-image: linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright))), linear-gradient(var(--hud-color, var(--color-bright)), var(--hud-color, var(--color-bright)));
+    background-repeat: no-repeat;
+    background-size: var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px), var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px), var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px), var(--hud-len, 10px) var(--hud-width, 1px), var(--hud-width, 1px) var(--hud-len, 10px);
+    background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+}
+
+@utility corner-frame {
+    position: relative;
+    &::before, &::after {
+        content: "";
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        background-image: linear-gradient(var(--corner-color, rgba(255, 255, 255, 0.06)), var(--corner-color, rgba(255, 255, 255, 0.06))), linear-gradient(var(--corner-color, rgba(255, 255, 255, 0.06)), var(--corner-color, rgba(255, 255, 255, 0.06))), linear-gradient(var(--corner-color, rgba(255, 255, 255, 0.06)), var(--corner-color, rgba(255, 255, 255, 0.06))), linear-gradient(var(--corner-color, rgba(255, 255, 255, 0.06)), var(--corner-color, rgba(255, 255, 255, 0.06)));
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+    &::before {
+        background-size: 1px 3px, 2px 1px, 1px 2px, 3px 1px;
+        background-position: 0 0, 1px 0, 100% calc(100% - 1px), 100% 100%;
+    }
+    &::after {
+        background-size: 1px 2px, 3px 1px, 1px 2px, 3px 1px;
+        background-position: 100% 1px, 100% 0, 0 calc(100% - 1px), 0 100%;
+    }
+}
+
+/* --- layout helpers (mixins.sass) --- */
+@utility width-available {
+    width: -moz-available;
+    width: -webkit-fill-available;
+}
+
+@utility height-available {
+    height: -moz-available;
+    height: -webkit-fill-available;
+}
+
+@utility controllable {
+    &.automated, .automated & {
+        border-radius: 1px;
+        outline-offset: 1px;
+        outline: 0.5px hsla(200, 83%, 60%, 0.5) solid;
+        background-color: rgba(255, 255, 255, 0.02);
+    }
+}
+
+@utility clips-aware {
+    &:not(.clips-visible *) {
+        margin-left: 1px;
+    }
+}
+
+@utility dragging {
+    &.dragging {
+        opacity: 0.1;
+    }
+}
+
+@utility form-element {
+    color: var(--color-gray);
+    background-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    padding: 0.25em 0.5em;
+    top: -0.25em;
+    position: relative;
+    border-radius: 1px;
+    &::placeholder {
+        font-size: 0.875em;
+        opacity: 0.5;
+    }
+}
+
+@utility unit-type-colors {
+    --color: var(--color-green);
+    &.aux {
+        --color: var(--color-purple);
+    }
+    &.bus {
+        --color: var(--color-orange);
+    }
+    &.output {
+        --color: var(--color-blue);
+    }
+}
+
+/* --- control grids (mixins.sass Control / ControlLayout($n)) --- */
+@utility control {
+    padding: 0.5em 0.25em;
+    height: 192px;
+    width: min-content;
+}
+
+@utility control-layout {
+    display: grid;
+    grid-template: repeat(3, 3.5em) / repeat(var(--control-columns, 1), 3.5em);
+    row-gap: 0.25em;
+    padding: 0.5em 0.25em;
+    height: 192px;
+    width: min-content;
+}
+
+/* --- numeric inputs (mixins.sass Input($ident)); --input-align: left to override --- */
+@utility input-control {
+    display: flex;
+    flex-direction: row;
+    column-gap: 2px;
+    min-height: 2em;
+    font-size: 10px;
+    align-items: center;
+    border-radius: 0.5em;
+    width: min-content;
+    cursor: default;
+    .disabled &, &.disabled {
+        opacity: 0.3;
+        pointer-events: none;
+        > div[contenteditable] {
+            color: var(--color-dark);
+        }
+    }
+    &.negative > div[contenteditable] {
+        color: var(--color-red);
+    }
+    &.invalid:not(:focus-within) > div[contenteditable] {
+        color: transparent;
+        position: relative;
+    }
+    &.invalid:not(:focus-within) > div[contenteditable]::after {
+        content: "-";
+        color: var(--color-dark);
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    > div[contenteditable] {
+        appearance: none;
+        border: none;
+        outline: none;
+        color: var(--color-blue);
+        background-color: rgba(0, 0, 0, 0.12);
+        box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+        text-align: var(--input-align, right);
+        padding: 0.125em 0.25em;
+        border-radius: 1px;
+        height: min-content;
+        white-space: nowrap;
+    }
+    > div[contenteditable]:focus {
+        color: var(--color-gray);
+    }
+}
+
+/* --- floating panels (mixins.sass floating($semitransparent)) --- */
+@utility floating {
+    font-size: 0.75rem;
+    font-weight: inherit;
+    font-family: inherit;
+    display: flex;
+    padding: 0.5em 0;
+    outline: none;
+    border: none;
+    border-radius: 0.5em;
+    color: var(--color-bright);
+    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 2em 1.5em 0 rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    backdrop-filter: blur(2px);
+    background-color: color-mix(in srgb, var(--color-panel-background-dark), transparent 5%);
+}
+
+@utility floating-opaque {
+    font-size: 0.75rem;
+    font-weight: inherit;
+    font-family: inherit;
+    display: flex;
+    padding: 0.5em 0;
+    outline: none;
+    border: none;
+    border-radius: 0.5em;
+    color: var(--color-bright);
+    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 2em 1.5em 0 rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    background-color: var(--color-panel-background-dark);
+}
+
+/* --- library browser primitives (mixins.sass) --- */
+@utility triangle-toggle {
+    box-sizing: content-box;
+    width: 6px;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    margin-left: -0.5em;
+    align-self: stretch;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &::before {
+        content: "";
+        width: 0;
+        height: 0;
+        border-left: 5px solid color-mix(in srgb, currentColor, transparent 33%);
+        border-top: 3px solid transparent;
+        border-bottom: 3px solid transparent;
+        transition: transform 0.12s ease;
+    }
+}
+
+@utility color-icon-tile {
+    box-sizing: border-box;
+    width: var(--icon-size, 18px);
+    height: var(--icon-size, 18px);
+    padding: 1px;
+    border-radius: 2px;
+    color: rgba(0, 0, 0, 0.86);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color);
+    > svg {
+        width: calc(var(--icon-size, 18px) - 2px) !important;
+        height: calc(var(--icon-size, 18px) - 2px) !important;
+        min-width: calc(var(--icon-size, 18px) - 2px) !important;
+        min-height: calc(var(--icon-size, 18px) - 2px) !important;
+    }
+}
+
+@utility library-item-outer {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 0.375em;
+}
+
+@utility library-item-header {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: inherit;
+    padding: 0;
+    cursor: pointer;
+    color: var(--color-dark);
+    &.accept-drop {
+        background-color: rgba(255, 255, 255, 0.04);
+        outline: 0.5px dashed var(--color);
+        outline-offset: -0.5px;
+    }
+    > span.triangle {
+        box-sizing: content-box;
+        width: 6px;
+        padding-left: 0.5em;
+        padding-right: 0.5em;
+        margin-left: -0.5em;
+        align-self: stretch;
+        justify-self: start;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color);
+        opacity: 0.8;
+    }
+    > span.triangle::before {
+        content: "";
+        width: 0;
+        height: 0;
+        border-left: 5px solid color-mix(in srgb, currentColor, transparent 33%);
+        border-top: 3px solid transparent;
+        border-bottom: 3px solid transparent;
+        transition: transform 0.12s ease;
+    }
+    > div.icon {
+        box-sizing: border-box;
+        width: 18px;
+        height: 18px;
+        padding: 1px;
+        border-radius: 2px;
+        color: rgba(0, 0, 0, 0.86);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color);
+    }
+    > div.icon > svg {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        min-height: 16px !important;
+    }
+    > span.name {
+        font-size: 1em;
+        white-space: nowrap;
+    }
+    > span.brief {
+        opacity: 0.5;
+        font-style: italic;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+/* library-item-states($header-selector): the only call sites pass the header
+   selector. Both use "> .header"; encoded directly here. */
+@utility library-item-states {
+    &.empty > .header > span.triangle {
+        cursor: default;
+        pointer-events: auto;
+    }
+    &.empty > .header > span.triangle::before {
+        visibility: hidden;
+    }
+    &.expanded > .header > span.triangle::before {
+        transform: rotate(90deg);
+    }
+}
+
+@utility library-preset-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 0.375em;
+    padding: 0;
+    position: relative;
+    &.hidden {
+        display: none;
+    }
+    &::before {
+        content: "";
+        position: absolute;
+        left: 2.5px;
+        top: 3px;
+        bottom: 3px;
+        width: 1px;
+        background-color: color-mix(in srgb, var(--color), transparent 33%);
+        opacity: 0.8;
+        pointer-events: none;
+    }
+}
+
+/* --- markdown (mixins.sass) --- */
+@utility markdown {
+    color: var(--color-gray);
+    h1 {
+        margin: 0 0 1rem 0;
+        color: var(--color-blue);
+    }
+    h2, h3, h4, h5, h6, p {
+        margin: 0 0 0.75rem 0;
+    }
+    h2 {
+        margin-top: 1.5rem;
+        color: var(--color-green);
+    }
+    h3 {
+        margin-top: 1.5rem;
+        color: var(--color-orange);
+    }
+    ul {
+        padding-inline-start: 1em;
+    }
+    table {
+        border-collapse: collapse;
+        margin: 1rem 0;
+        th, td {
+            padding: 0.125em 2em 0.125em 0;
+            text-align: left;
+        }
+        th {
+            padding-bottom: 0.5em;
+            border-bottom: 1px solid var(--color-green);
+        }
+        tbody {
+            background: linear-gradient(to bottom, var(--color-green) -16em, transparent 0.75em);
+        }
+        td {
+            padding-top: 0.75em;
+        }
+    }
+    li {
+        margin: 0.5rem 0;
+        position: relative;
+    }
+    li > svg {
+        top: 1px !important;
+        position: relative;
+        margin: -0.25em 0;
+    }
+    code {
+        font-size: 90%;
+        color: var(--color-purple);
+        padding: 2px 4px;
+        border-radius: 3px;
+        background-color: rgba(0, 0, 0, 0.4);
+        cursor: pointer;
+        display: inline-block;
+    }
+    a {
+        color: var(--color-purple);
+    }
+    strong {
+        color: white;
+        font-weight: bolder;
+    }
+    hr {
+        margin: 2rem 0;
+        height: 1px;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}

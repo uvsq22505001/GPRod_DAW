@@ -1,0 +1,12 @@
+component {
+  flex: 1;
+  padding: 2em;
+  display: flex;
+  flex-direction: column;
+  row-gap: 2em;
+  overflow: hidden auto;
+  background-color: var(--color-panel-background);
+  h1 {
+    color: var(--color-cream);
+  }
+}

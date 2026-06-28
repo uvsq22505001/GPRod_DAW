@@ -1,0 +1,145 @@
+/* G-Production landing page styles — fonts, scroll behaviour, and visual effects.
+   Tailwind utilities + theme tokens come from ../styles/index.css. */
+@font-face {
+    font-family: "Rubik";
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    src: url("/fonts/rubik-300.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Rubik";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("/fonts/rubik-400.woff2") format("woff2");
+}
+
+/* The studio base layer locks the body to a fixed, non-scrolling flex column and
+   disables text selection (it's an app shell). The landing is a normal scrolling
+   document, so override here. Unlayered rules win over @layer base. */
+html.win-landing, html.win-landing body {
+    overflow: auto;
+    height: auto;
+    min-height: 100%;
+    display: block;
+    touch-action: auto;
+}
+
+html.win-landing body {
+    background-color: var(--color-background);
+    color: var(--color-bright);
+    scroll-behavior: smooth;
+}
+
+html.win-landing *,
+html.win-landing *::before,
+html.win-landing *::after {
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.win-text-gradient {
+    background: linear-gradient(110deg, var(--color-bright) 10%, var(--color-brand-bright) 55%, var(--color-brand) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Soft radial brand glow used behind the hero and CTA bands. */
+.win-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.5;
+    background: radial-gradient(circle at center, var(--color-brand) 0%, transparent 70%);
+}
+
+/* Faint dotted grid backdrop. */
+.win-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 122, 0, 0.12) 1px, transparent 0);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 75%);
+}
+
+.win-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.win-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-brand), transparent 50%);
+    box-shadow: 0 18px 50px -20px rgba(255, 122, 0, 0.5);
+}
+
+.win-cta {
+    background: linear-gradient(180deg, var(--color-brand-bright), var(--color-brand));
+    color: #14121f;
+    box-shadow: 0 10px 30px -8px rgba(255, 122, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.win-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 16px 40px -8px rgba(255, 122, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.win-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.win-ghost:hover {
+    border-color: color-mix(in srgb, var(--color-brand), transparent 40%);
+    background-color: rgba(255, 122, 0, 0.08);
+}
+
+.win-pop {
+    border: 1px solid color-mix(in srgb, var(--color-brand), transparent 45%);
+    box-shadow: 0 30px 80px -30px rgba(255, 122, 0, 0.55);
+    background: linear-gradient(180deg, rgba(255, 122, 0, 0.10), rgba(255, 255, 255, 0.01));
+}
+
+@keyframes win-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.win-float { animation: win-float 6s ease-in-out infinite; }
+
+@keyframes win-bar {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+}
+
+.win-eq > span {
+    display: block;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(var(--color-brand-bright), var(--color-brand));
+    transform-origin: bottom;
+    animation: win-bar 1.1s ease-in-out infinite;
+}
+
+.win-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.win-reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .win-float, .win-eq > span { animation: none; }
+    .win-reveal { opacity: 1; transform: none; transition: none; }
+}

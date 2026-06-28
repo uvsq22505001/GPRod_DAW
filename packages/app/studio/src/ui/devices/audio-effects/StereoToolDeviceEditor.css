@@ -1,0 +1,16 @@
+component {
+  display: grid;
+  grid-template: repeat(3, 3.5em) / repeat(var(--control-columns, 1), 3.5em);
+  row-gap: 0.25em;
+  padding: 0.5em 0.25em;
+  height: 192px;
+  width: min-content;
+  --control-columns: 2;
+  div.checkboxes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    padding: 0.5em 0.75em;
+  }
+}
